@@ -1,16 +1,18 @@
 # Historical Event Storyteller
 
-A multi-agent Retrieval-Augmented Generation (RAG) system that retrieves historical events using semantic search and rewrites them as short, age-appropriate children's stories using a Groq-hosted LLM. The workflow is orchestrated with LangGraph, while sentence-transformers provide vector embeddings for retrieval.
+This project turns historical events into short children's stories.
+
+Given a user query, the system retrieves the most relevant historical event using semantic search and then rewrites it as a simple story suitable for young readers. The application is built with LangGraph, uses sentence-transformer embeddings for retrieval, and generates stories with a Groq-hosted LLM.
 
 ---
 
 ## Overview
 
-The system uses two specialized agents coordinated by a supervisor:
+The application is organized as a small multi-agent workflow:
 
-* **Searcher Agent** – Uses vector similarity search to find the most relevant historical event from an indexed dataset.
-* **Writer Agent** – Takes the retrieved event and generates a simplified children's story using vocabulary suitable for ages 5–8.
-* **Supervisor** – Manages workflow state, coordinates agent execution, and determines when the task is complete.
+- A **Searcher Agent** finds the historical event that best matches the user's query.
+- A **Writer Agent** rewrites that event as a short children's story.
+- A **Supervisor** manages the workflow and passes information between agents.
 
 The story generation step relies on prompt engineering with task-specific constraints, including output length limits, age-appropriate vocabulary, content filtering, and positive story endings.
 
