@@ -58,13 +58,13 @@ Evaluation Log
 
 ```bash
 git clone <repository-url>
-cd historical_to_children
+cd historical_event_storyteller
 ```
 
 ### 2. Create a Virtual Environment
 
 ```bash
-python3 -m venv venv
+python -m venv venv
 source venv/bin/activate
 ```
 
@@ -158,7 +158,7 @@ The system will:
 2. Search for the closest historical event using cosine similarity.
 3. Retrieve the best matching event.
 4. Generate a children's story from the event.
-5. Log the interaction to `evaluation_log.jsonl`.
+5. Log the interaction to `evaluation_log_langgraph.jsonl`.
 
 To exit:
 
@@ -235,7 +235,7 @@ Pre-computing embeddings keeps startup time low and avoids recomputing vectors e
 
 ### Observability
 
-Every interaction is recorded in `evaluation_log.jsonl`, including:
+Every interaction is recorded in `evaluation_log_langgraph.jsonl`, including:
 
 * Timestamp
 * User query
